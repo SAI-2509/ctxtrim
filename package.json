@@ -1,0 +1,27 @@
+{
+  "name": "ctxtrim",
+  "version": "0.1.0",
+  "description": "Offline token bloat estimator and context bundle builder",
+  "type": "module",
+  "bin": {
+    "ctxtrim": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "clipboardy": "^5.0.0",
+    "commander": "^14.0.0",
+    "gpt-tokenizer": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
