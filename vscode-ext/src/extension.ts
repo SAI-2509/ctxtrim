@@ -60,6 +60,7 @@ class OpenTabsProvider implements vscode.TreeDataProvider<TabTreeItem> {
 }
 
 function inputUri(tab: vscode.Tab): vscode.Uri | undefined {
+  if (!tab.input) return undefined;
   const input = tab.input as TabInputWithUri;
   return input.uri ?? input.modified;
 }

@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "ES2022",
     "module": "Node16",
+    "types": ["node"],
     "moduleResolution": "Node16",
     "lib": ["ES2022"],
     "rootDir": "src",
