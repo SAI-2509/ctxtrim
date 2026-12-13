@@ -1,0 +1,41 @@
+{
+  "name": "ctxtrim-vscode",
+  "displayName": "ctxtrim",
+  "description": "Live token bloat estimates for open editor tabs",
+  "version": "0.1.0",
+  "publisher": "ctxtrim",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "ctxtrim.openTabs",
+          "name": "ctxtrim Open Tabs"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ctxtrim.refreshTabs",
+        "title": "ctxtrim: Refresh Open Tab Token Counts"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w"
+  },
+  "dependencies": {
+    "gpt-tokenizer": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.9.0"
+  }
+}

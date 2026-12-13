@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist-demo",
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": ["scripts/setup-demo.ts"]
+}

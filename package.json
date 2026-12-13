@@ -12,7 +12,8 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "demo:setup": "npm run build && tsc -p tsconfig.demo.json && node dist-demo/scripts/setup-demo.js"
   },
   "dependencies": {
     "clipboardy": "^5.0.0",
