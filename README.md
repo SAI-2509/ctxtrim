@@ -2,8 +2,6 @@
 
 **Pack, rank, and trim editor tabs, Git diffs, and noisy logs to fit any AI token budget—and copy the clean bundle straight to your clipboard.**
 
-Built with **Codex** for the *SWoC Community Challenge*.
-
 ---
 
 ## Why `ctxtrim`?
