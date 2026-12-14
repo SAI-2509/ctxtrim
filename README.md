@@ -46,33 +46,43 @@ ctxtrim/
 ```
 ## Quick Start
 
-## 1. Build & Link the CLI
-   Bash
-   npm install
-   npm run build
-   npm link
-   
-## 3. Build & Install the VS Code Extension
-   Bash
-   cd vscode-ext
-   npm install
-   npm run compile
-   Package or install the .vsix build (Extensions: Install from VSIX... in VS Code) so VS Code updates tabs.json automatically as you switch files.
+### 1. Build & Link the CLI
+```bash
+npm install
+npm run build
+npm link
+```
 
-## 4. Run Tests
-   Bash
-   npm test
-   
+### 2. Build & Install the VS Code Extension
+```bash
+cd vscode-ext
+npm install
+npm run compile
+```
+Package or install the `.vsix` build (`Extensions: Install from VSIX...` in VS Code) so VS Code updates `tabs.json` automatically as you switch files.
+
+### 3. Run Tests
+```bash
+npm test
+```
+
+---
+
 ## Usage & Commands
-1. Check & Pack Your Token Budget (budget)
-Inspect open/active VS Code tabs, Git diffs, and detected logs ranked against a token limit:
-Bash
-ctxtrim budget --limit 8000
-Pack the trimmed context and copy it directly to your clipboard (Ctrl + V):
 
-Bash
+### 1. Check & Pack Your Token Budget (`budget`)
+Inspect open/active VS Code tabs, Git diffs, and detected logs ranked against a token limit:
+```bash
+ctxtrim budget --limit 8000
+```
+
+Pack the trimmed context and copy it directly to your clipboard (`Ctrl + V`):
+```bash
 ctxtrim budget --limit 2500 --emit
-Example Output:
+```
+
+**Example Output:**
+```text
 Raw context: 1,987 tokens (limit 2,500)
 
 RANK  SOURCE  TOKENS  TAGS / REASONS             PATH
@@ -81,19 +91,24 @@ RANK  SOURCE  TOKENS  TAGS / REASONS             PATH
 
 1,987 tokens -> 1,998 tokens
 Context bundle copied to clipboard.
-2. Inspect Local Git Changes (diff)
+```
+
+### 2. Inspect Local Git Changes (`diff`)
 Measure and extract only recent local edits against your Git baseline instead of pasting whole files:
-
-Bash
+```bash
 ctxtrim diff
-3. Prune Noisy Log Files (log)
-Deduplicate repetitive status lines in a .log file while preserving error/warning lines and surrounding context:
+```
 
-Bash
+### 3. Prune Noisy Log Files (`log`)
+Deduplicate repetitive status lines in a `.log` file while preserving error/warning lines and surrounding context:
+```bash
 ctxtrim log "path/to/error.log"
-4. View All Flags
-Bash
+```
+
+### 4. View All Flags
+```bash
 ctxtrim --help
 ctxtrim budget --help
 ctxtrim diff --help
 ctxtrim log --help
+```
