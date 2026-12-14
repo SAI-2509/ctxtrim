@@ -43,3 +43,57 @@ ctxtrim/
 ├── package.json       # CLI dependencies & scripts
 ├── tsconfig.json      # TypeScript configuration
 └── vitest.config.ts   # Test runner configuration
+
+Quick Start
+1. Build & Link the CLI
+Bash
+npm install
+npm run build
+npm link
+2. Build & Install the VS Code Extension
+Bash
+cd vscode-ext
+npm install
+npm run compile
+Package or install the .vsix build (Extensions: Install from VSIX... in VS Code) so VS Code updates tabs.json automatically as you switch files.
+
+3. Run Tests
+Bash
+npm test
+Usage & Commands
+1. Check & Pack Your Token Budget (budget)
+Inspect open/active VS Code tabs, Git diffs, and detected logs ranked against a token limit:
+
+Bash
+ctxtrim budget --limit 8000
+Pack the trimmed context and copy it directly to your clipboard (Ctrl + V):
+
+Bash
+ctxtrim budget --limit 2500 --emit
+Example Output:
+
+Plaintext
+Raw context: 1,987 tokens (limit 2,500)
+
+RANK  SOURCE  TOKENS  TAGS / REASONS             PATH
+   1  log      1,135  PRUNED (1063 tokens), ERROR/WARN CONTEXT ...debug-0.log
+   2  tab        852  ACTIVE                      ...chatbotIntents.json
+
+1,987 tokens -> 1,998 tokens
+Context bundle copied to clipboard.
+2. Inspect Local Git Changes (diff)
+Measure and extract only recent local edits against your Git baseline instead of pasting whole files:
+
+Bash
+ctxtrim diff
+3. Prune Noisy Log Files (log)
+Deduplicate repetitive status lines in a .log file while preserving error/warning lines and surrounding context:
+
+Bash
+ctxtrim log "path/to/error.log"
+4. View All Flags
+Bash
+ctxtrim --help
+ctxtrim budget --help
+ctxtrim diff --help
+ctxtrim log --help
