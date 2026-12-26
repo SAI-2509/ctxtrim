@@ -1,5 +1,7 @@
 # ctxtrim
 
+**Trim. Pack. Prompt.**
+
 **Stop manually copying bloated logs, background tabs, and whole files into AI prompts—pack, rank, and trim your context to fit any token budget with one command.**
 
 ---
